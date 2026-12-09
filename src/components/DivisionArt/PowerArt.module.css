@@ -1,0 +1,83 @@
+.rays {
+  transform-origin: center;
+  animation: spin 24s linear infinite;
+}
+
+.beam {
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 3 9;
+  animation: dash 1.4s linear infinite;
+}
+
+.grid {
+  fill: none;
+  stroke: #33414f;
+  stroke-width: 2;
+}
+
+.sheen {
+  animation: sweep 4.8s var(--ease-in-out) infinite;
+}
+
+.flow {
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 14 86;
+  stroke-dashoffset: 100;
+  animation: flow 1.6s linear infinite;
+}
+
+.wave {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.level {
+  fill: var(--tone);
+  animation: charge 3.6s var(--ease-in-out) infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@keyframes sweep {
+  from {
+    transform: translateX(-60px);
+  }
+  to {
+    transform: translateX(320px);
+  }
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes charge {
+  0%,
+  15% {
+    opacity: 0.18;
+  }
+  45%,
+  100% {
+    opacity: 1;
+  }
+}

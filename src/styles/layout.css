@@ -1,0 +1,19 @@
+/* Page-level layout primitives. */
+
+.container {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--section);
+}
+
+.section-tight {
+  padding-block: calc(var(--section) * 0.65);
+}
+
+.stack {
+  display: grid;
+  gap: var(--stack-gap, 20px);
+}

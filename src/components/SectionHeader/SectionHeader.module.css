@@ -1,0 +1,41 @@
+.header {
+  display: grid;
+  gap: 24px;
+  margin-bottom: clamp(40px, 5vw, 72px);
+}
+
+.titles {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+
+.side {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+
+.stacked {
+  max-width: 48rem;
+}
+
+.split {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: end;
+  gap: 24px 64px;
+}
+
+.split .side {
+  justify-self: end;
+}
+
+@media (max-width: 860px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .split .side {
+    justify-self: start;
+  }
+}

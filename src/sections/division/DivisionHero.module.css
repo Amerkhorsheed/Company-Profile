@@ -1,0 +1,10 @@
+.extras {
+  display: grid;
+  gap: 28px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}

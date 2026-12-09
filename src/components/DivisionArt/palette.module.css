@@ -1,0 +1,64 @@
+/* Shared fills for the division illustrations. Animations run only when --play is "running". */
+
+.svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.paper {
+  fill: var(--paper);
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+}
+
+.mist {
+  fill: var(--mist);
+}
+
+.ink {
+  fill: var(--ink);
+}
+
+.night {
+  fill: #18222d;
+}
+
+.tone {
+  fill: var(--tone);
+}
+
+.toneSoft {
+  fill: color-mix(in srgb, var(--tone) 22%, white);
+}
+
+.blue {
+  fill: var(--blue);
+}
+
+.teal {
+  fill: var(--teal);
+}
+
+.line {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.lineTone {
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.white {
+  fill: #fff;
+}
+
+.anim {
+  animation-play-state: var(--play, paused);
+  transform-box: fill-box;
+}

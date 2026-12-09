@@ -1,0 +1,29 @@
+.page {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+  min-height: 70svh;
+  align-content: center;
+  padding-block: 96px;
+  text-align: center;
+}
+
+.mark {
+  width: 72px;
+  height: auto;
+}
+
+.code {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--fg-3);
+  letter-spacing: 0.2em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}

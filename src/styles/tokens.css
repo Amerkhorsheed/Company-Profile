@@ -1,0 +1,101 @@
+/* Design tokens: the only place raw values live.
+   IDEA     the logo's three overlapping rounded tiles = disciplines that interlock into one system
+   COLOUR   paper white ground, deep ink, brand teal #68C5B8, brand blue #2A6CDE, slate #3B424D
+   TYPE     Sora (display) + Geist (text) */
+
+:root {
+  /* Palette */
+  --paper: #ffffff;
+  --mist: #f3f6f8;
+  --ink: #0b1118;
+  --ink-2: #46515e;
+  --ink-3: #66717e;
+  --line: #e1e6eb;
+  --line-strong: #cfd6dd;
+  --night: #0a0f15;
+  --night-2: #111922;
+  --night-line: #222e3a;
+  --night-line-strong: #2f3d4b;
+  --on-night: #eef2f5;
+  --on-night-2: #a2afbc;
+
+  --teal: #68c5b8;
+  --blue: #2a6cde;
+  --slate: #3b424d;
+
+  --tone-teal: #68c5b8;
+  --tone-blue: #2a6cde;
+  --tone-amber: #eaa53a;
+  --tone-sky: #4fa3e3;
+  --tone-rose: #e0508f;
+
+  /* Type */
+  --font-display: var(--font-sora), "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-text: var(--font-geist), "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --step-hero: clamp(2.6rem, 1.35rem + 4.6vw, 5.4rem);
+  --step-1: clamp(2rem, 1.3rem + 2.5vw, 3.35rem);
+  --step-2: clamp(1.45rem, 1.2rem + 0.9vw, 1.9rem);
+  --step-3: 1.2rem;
+  --step-lead: clamp(1.1rem, 1rem + 0.35vw, 1.3rem);
+
+  /* Space & shape */
+  --container: 1240px;
+  --gutter: clamp(20px, 4.5vw, 56px);
+  --section: clamp(72px, 9vw, 136px);
+  --header-h: 72px;
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+
+  /* Motion & depth */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --shadow-1: 0 1px 2px rgb(11 17 24 / 6%), 0 8px 24px -12px rgb(11 17 24 / 18%);
+  --shadow-2: 0 2px 4px rgb(11 17 24 / 6%), 0 24px 48px -24px rgb(11 17 24 / 28%);
+}
+
+/* Semantic theme: components read only these. */
+:root,
+.theme-light {
+  --surface: var(--paper);
+  --surface-2: var(--mist);
+  --fg: var(--ink);
+  --fg-2: var(--ink-2);
+  --fg-3: var(--ink-3);
+  --border: var(--line);
+  --border-strong: var(--line-strong);
+  --fill-hover: var(--blue);
+  --fill-hover-fg: var(--paper);
+  --focus: var(--blue);
+  color-scheme: light;
+}
+
+.theme-mist {
+  --surface: var(--mist);
+  --surface-2: var(--paper);
+  background: var(--surface);
+}
+
+.theme-dark {
+  --surface: var(--night);
+  --surface-2: var(--night-2);
+  --fg: var(--on-night);
+  --fg-2: var(--on-night-2);
+  --fg-3: var(--on-night-2);
+  --border: var(--night-line);
+  --border-strong: var(--night-line-strong);
+  --fill-hover: var(--teal);
+  --fill-hover-fg: var(--ink);
+  --focus: var(--teal);
+  background: var(--surface);
+  color: var(--fg);
+  color-scheme: dark;
+}
+
+/* Division tones */
+.tone-teal { --tone: var(--tone-teal); }
+.tone-blue { --tone: var(--tone-blue); }
+.tone-amber { --tone: var(--tone-amber); }
+.tone-sky { --tone: var(--tone-sky); }
+.tone-rose { --tone: var(--tone-rose); }

@@ -1,0 +1,51 @@
+.band {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.wave {
+  position: absolute;
+  z-index: -1;
+  right: -18%;
+  bottom: -22%;
+  width: min(1500px, 120vw);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 40px 64px;
+  align-items: end;
+}
+
+.title {
+  font-size: clamp(2.5rem, 1.4rem + 3.8vw, 4.8rem);
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.side {
+  display: grid;
+  gap: 28px;
+  justify-items: start;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 860px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wave {
+    right: -60%;
+    bottom: -10%;
+  }
+}

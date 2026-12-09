@@ -1,0 +1,50 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.card {
+  display: grid;
+  gap: 4px;
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: var(--r-xl);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.tile {
+  width: 44px;
+  height: 32px;
+  margin-bottom: 40px;
+  border-radius: 10px;
+  background: var(--teal);
+}
+
+.card[data-tile="2"] .tile {
+  background: var(--blue);
+}
+
+.card[data-tile="3"] .tile {
+  background: var(--slate);
+}
+
+.city {
+  font-size: var(--step-1);
+  letter-spacing: -0.035em;
+}
+
+.country {
+  font-weight: 500;
+}
+
+.note {
+  color: var(--fg-3);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,32 @@
+.rows {
+  display: grid;
+  gap: clamp(72px, 9vw, 128px);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 88px);
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
+.row[data-flip="true"] > :first-child {
+  order: 2;
+}
+
+.copy {
+  display: grid;
+  justify-items: start;
+  gap: 22px;
+}
+
+@media (max-width: 900px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .row[data-flip="true"] > :first-child {
+    order: 0;
+  }
+}

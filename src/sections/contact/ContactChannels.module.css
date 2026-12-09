@@ -1,0 +1,97 @@
+.panel {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: var(--r-xl);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.list {
+  display: grid;
+  gap: 8px;
+}
+
+.link {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px 12px 12px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition:
+    border-color 0.25s,
+    translate 0.4s var(--ease-out);
+}
+
+.link:hover {
+  border-color: var(--border-strong);
+  translate: 0 -2px;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--teal) 16%, var(--surface));
+  color: color-mix(in srgb, var(--teal) 60%, var(--ink));
+}
+
+.icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.label,
+.value {
+  display: block;
+}
+
+.label {
+  font-size: 0.8125rem;
+  color: var(--fg-3);
+}
+
+.value {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+.arrow {
+  width: 18px;
+  height: 18px;
+  color: var(--fg-3);
+}
+
+.qr {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.qr img {
+  flex: none;
+  border-radius: 12px;
+  background: #fff;
+  padding: 6px;
+  border: 1px solid var(--border);
+}
+
+.qr figcaption {
+  display: grid;
+  gap: 2px;
+  color: var(--fg-2);
+  font-size: 0.9375rem;
+}
+
+.qr strong {
+  color: var(--fg);
+}

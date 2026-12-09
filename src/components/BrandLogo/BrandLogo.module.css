@@ -1,0 +1,7 @@
+.logo {
+  display: block;
+  aspect-ratio: var(--ratio);
+  background: currentColor;
+  -webkit-mask: var(--logo) center / contain no-repeat;
+  mask: var(--logo) center / contain no-repeat;
+}

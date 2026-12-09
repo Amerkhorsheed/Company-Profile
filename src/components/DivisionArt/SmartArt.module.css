@@ -1,0 +1,96 @@
+.light {
+  fill: var(--tone);
+  opacity: 0;
+  animation: lamp 4.8s var(--ease-in-out) infinite;
+}
+
+.signal {
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.2;
+  animation: signal 1.8s var(--ease-in-out) infinite;
+}
+
+.track {
+  fill: none;
+  stroke: #2b3743;
+  stroke-width: 8;
+}
+
+.arc {
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 62 100;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  animation: dial 5s var(--ease-in-out) infinite alternate;
+}
+
+.temp {
+  fill: #fff;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.rowLine {
+  fill: #4a5866;
+}
+
+.switch {
+  fill: #2b3743;
+}
+
+.knob {
+  fill: var(--tone);
+  animation: toggle 3.6s var(--ease-in-out) infinite;
+}
+
+@keyframes lamp {
+  0%,
+  8% {
+    opacity: 0;
+  }
+  20%,
+  62% {
+    opacity: 0.85;
+  }
+  78%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes signal {
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes dial {
+  from {
+    stroke-dasharray: 40 100;
+  }
+  to {
+    stroke-dasharray: 72 100;
+  }
+}
+
+@keyframes toggle {
+  0%,
+  40% {
+    transform: translateX(0);
+  }
+  50%,
+  90% {
+    transform: translateX(16px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}

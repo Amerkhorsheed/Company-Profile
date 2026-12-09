@@ -1,0 +1,44 @@
+.visual {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.image,
+.canvas {
+  position: absolute;
+  right: -6%;
+  top: 4%;
+  width: min(1700px, 112%);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 1600 / 534;
+}
+
+.image {
+  transition: opacity 1.8s var(--ease-out);
+  animation: drift 18s var(--ease-in-out) infinite alternate;
+}
+
+/* Once the live ribbon is running, the static art steps back to become atmosphere. */
+.visual:has(canvas[data-ready="true"]) .image {
+  opacity: 0.5;
+}
+
+@keyframes drift {
+  to {
+    translate: -1.5% 1.5%;
+    scale: 1.03;
+  }
+}
+
+@media (max-width: 860px) {
+  .image,
+  .canvas {
+    right: -30%;
+    top: 48px;
+    width: 170%;
+  }
+}

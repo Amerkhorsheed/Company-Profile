@@ -1,0 +1,48 @@
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font-size: 0.9688rem;
+  font-weight: 500;
+  color: var(--fg-2);
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+
+.link:hover,
+.link[aria-expanded="true"] {
+  color: var(--fg);
+  background: var(--surface-2);
+}
+
+.link[aria-current="page"] {
+  color: var(--fg);
+}
+
+.link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 4px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--teal);
+}
+
+.chevron {
+  width: 14px;
+  height: 14px;
+  transition: rotate 0.3s var(--ease-out);
+}
+
+.link[aria-expanded="true"] .chevron {
+  rotate: 180deg;
+}

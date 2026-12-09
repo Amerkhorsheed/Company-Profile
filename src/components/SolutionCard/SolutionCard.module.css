@@ -1,0 +1,105 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--r-xl);
+  background: color-mix(in srgb, var(--tone) 9%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--tone) 22%, var(--surface));
+  transition:
+    translate 0.5s var(--ease-out),
+    box-shadow 0.5s var(--ease-out),
+    border-color 0.3s;
+}
+
+.card:hover {
+  translate: 0 -4px;
+  box-shadow: var(--shadow-2);
+  border-color: color-mix(in srgb, var(--tone) 45%, var(--surface));
+}
+
+.art {
+  padding: clamp(20px, 3vw, 36px) clamp(20px, 3vw, 36px) 0;
+  transition: scale 0.7s var(--ease-out);
+  transform-origin: 50% 100%;
+}
+
+.card:hover .art {
+  scale: 1.03;
+}
+
+.body {
+  display: grid;
+  gap: 8px;
+  margin-top: auto;
+  padding: 20px clamp(22px, 3vw, 32px) clamp(22px, 3vw, 32px);
+}
+
+.category {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--tone) 55%, var(--fg));
+}
+
+.name {
+  font-size: var(--step-2);
+  letter-spacing: -0.025em;
+}
+
+.summary {
+  max-width: 34em;
+  color: var(--fg-2);
+  font-size: 1rem;
+}
+
+.go {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--fg);
+  box-shadow: var(--shadow-1);
+  transition:
+    background-color 0.3s,
+    color 0.3s,
+    rotate 0.5s var(--ease-out);
+}
+
+.go svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.card:hover .go {
+  background: var(--fg);
+  color: var(--surface);
+  rotate: 45deg;
+}
+
+/* Large cards place the art and text side by side on wide screens. */
+@media (min-width: 1100px) {
+  .lg {
+    flex-direction: row-reverse;
+    align-items: stretch;
+  }
+
+  .lg .art {
+    flex: 1.1;
+    align-self: center;
+    padding: 36px 36px 36px 0;
+  }
+
+  .lg .body {
+    flex: 1;
+    align-content: end;
+  }
+}

@@ -1,0 +1,66 @@
+.bar {
+  transform-origin: 50% 100%;
+  animation: grow 3.6s var(--ease-in-out) infinite alternate;
+}
+
+.caret {
+  fill: var(--teal);
+  animation: blink 1.1s steps(2, jump-none) infinite;
+}
+
+.highlight {
+  fill: rgb(255 255 255 / 7%);
+  animation: step 4.5s var(--ease-in-out) infinite;
+}
+
+.codeBlue {
+  fill: none;
+  stroke: #5b8ff0;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.codeMuted {
+  fill: none;
+  stroke: #3a4756;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.rowLine {
+  fill: #e9eef2;
+}
+
+.rowLineSoft {
+  fill: #4a5866;
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0.55);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes step {
+  0%,
+  22% {
+    transform: translateY(0);
+  }
+  33%,
+  55% {
+    transform: translateY(50px);
+  }
+  66%,
+  88% {
+    transform: translateY(100px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}

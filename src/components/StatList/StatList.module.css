@@ -1,0 +1,45 @@
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 24px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-strong);
+}
+
+.value {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 1.6rem + 2vw, 3.4rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.label {
+  font-size: 0.9375rem;
+  color: var(--fg-3);
+}
+
+/* For narrow containers such as side cards. */
+.list[data-size="compact"] {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.list[data-size="compact"] .stat {
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-block: 14px;
+}
+
+.list[data-size="compact"] .value {
+  font-size: 2rem;
+}

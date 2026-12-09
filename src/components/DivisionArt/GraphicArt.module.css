@@ -1,0 +1,95 @@
+.guide {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 6;
+}
+
+.orbit {
+  fill: none;
+  stroke: var(--tone);
+  stroke-opacity: 0.45;
+  stroke-width: 1.5;
+  stroke-dasharray: 2 8;
+  transform-origin: center;
+  animation: spin 30s linear infinite;
+}
+
+.markA,
+.markB,
+.markC {
+  animation: float 6s var(--ease-in-out) infinite;
+}
+
+.markA {
+  --dx: -6px;
+  --dy: -6px;
+}
+
+.markB {
+  --dx: 7px;
+  --dy: 0px;
+  animation-delay: -2s;
+}
+
+.markC {
+  --dx: -2px;
+  --dy: 6px;
+  animation-delay: -4s;
+}
+
+.swatch {
+  animation: nudge 4s var(--ease-in-out) infinite;
+}
+
+.specimen {
+  fill: #fff;
+  font-family: var(--font-display);
+  font-size: 46px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.specimenLine {
+  fill: #4a5866;
+}
+
+g.cursor {
+  transform-box: view-box;
+  offset-anchor: 0 0;
+  offset-path: path("M300 300 C 240 250, 260 150, 205 175 S 120 240, 140 120 S 260 80, 300 300");
+  offset-rotate: 0deg;
+  animation: draw 9s var(--ease-in-out) infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translate(var(--dx), var(--dy));
+  }
+}
+
+@keyframes nudge {
+  0%,
+  70%,
+  100% {
+    transform: translateX(0);
+  }
+  80% {
+    transform: translateX(-6px);
+  }
+}
+
+@keyframes draw {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}

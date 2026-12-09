@@ -1,0 +1,65 @@
+.marquee {
+  --gap: clamp(44px, 6vw, 92px);
+  --height: clamp(34px, 3.4vw, 44px);
+  display: flex;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+/* Doubled class beats the reset's ul[role=list] padding, keeping the gap at the loop seam. */
+.track.track {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--gap);
+  padding-right: var(--gap);
+  animation: scroll 52s linear infinite;
+}
+
+.marquee:hover .track {
+  animation-play-state: paused;
+}
+
+.item {
+  flex: none;
+  height: var(--height);
+  width: min(150px, calc(var(--height) * var(--ratio)));
+  display: grid;
+  place-items: center;
+}
+
+.logo {
+  max-height: 100%;
+  width: 100%;
+  color: var(--fg-3);
+  transition: color 0.3s;
+}
+
+.item:hover .logo {
+  color: var(--fg);
+}
+
+@keyframes scroll {
+  to {
+    translate: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .track {
+    flex: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 28px;
+  }
+
+  .track[aria-hidden="true"] {
+    display: none;
+  }
+}

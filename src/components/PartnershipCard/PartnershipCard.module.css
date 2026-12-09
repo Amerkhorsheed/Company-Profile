@@ -1,0 +1,26 @@
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 96px);
+}
+
+.card[data-flip="true"] .copy {
+  order: 2;
+}
+
+.copy {
+  display: grid;
+  justify-items: start;
+  gap: 22px;
+}
+
+@media (max-width: 960px) {
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card[data-flip="true"] .copy {
+    order: 0;
+  }
+}

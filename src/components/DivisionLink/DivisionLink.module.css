@@ -1,0 +1,28 @@
+.link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  transition: background-color 0.2s;
+}
+
+.link:hover,
+.link:focus-visible {
+  background: var(--surface-2);
+}
+
+.text {
+  display: grid;
+}
+
+.name {
+  font-weight: 600;
+  font-size: 0.9688rem;
+}
+
+.line {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--fg-3);
+}

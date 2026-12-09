@@ -1,0 +1,56 @@
+.toggle {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.icon {
+  position: relative;
+  width: 18px;
+  height: 12px;
+}
+
+.icon::before,
+.icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition:
+    translate 0.3s var(--ease-out),
+    rotate 0.3s var(--ease-out);
+}
+
+.icon::before {
+  top: 1px;
+}
+
+.icon::after {
+  bottom: 1px;
+}
+
+.toggle[aria-expanded="true"] .icon::before {
+  translate: 0 4px;
+  rotate: 45deg;
+}
+
+.toggle[aria-expanded="true"] .icon::after {
+  translate: 0 -4px;
+  rotate: -45deg;
+}
+
+@media (max-width: 920px) {
+  .toggle {
+    display: inline-flex;
+  }
+}

@@ -1,0 +1,21 @@
+.logo {
+  width: 100%;
+  height: auto;
+}
+
+.tile {
+  transition: translate 0.5s var(--ease-out);
+}
+
+/* When the logo sits inside a hovered link, the tiles drift apart a little. */
+:is(a, button):hover > .logo .tile[data-tile="1"] {
+  translate: -2px -2px;
+}
+
+:is(a, button):hover > .logo .tile[data-tile="2"] {
+  translate: 3px 0;
+}
+
+:is(a, button):hover > .logo .tile[data-tile="3"] {
+  translate: -1px 3px;
+}

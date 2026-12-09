@@ -1,0 +1,14 @@
+.panel {
+  display: grid;
+  place-items: center;
+  padding: clamp(24px, 4vw, 56px);
+  border-radius: var(--r-xl);
+  background: color-mix(in srgb, var(--tone) 10%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--tone) 24%, var(--surface));
+  box-shadow: var(--shadow-1);
+}
+
+.art {
+  width: 100%;
+  max-width: 560px;
+}

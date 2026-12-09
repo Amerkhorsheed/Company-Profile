@@ -1,0 +1,25 @@
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.menuWrap {
+  position: relative;
+}
+
+/* Bridges the gap between the trigger and the panel so hover is not lost. */
+.menuWrap::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 16px;
+}
+
+@media (max-width: 920px) {
+  .nav {
+    display: none;
+  }
+}

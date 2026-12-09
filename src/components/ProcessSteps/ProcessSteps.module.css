@@ -1,0 +1,120 @@
+.wrap {
+  position: relative;
+  view-timeline-name: --process;
+}
+
+.rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 21px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--teal), var(--blue));
+  transform-origin: 0 50%;
+}
+
+.rail::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--border);
+  z-index: -1;
+}
+
+.steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  list-style: none;
+  padding: 0;
+}
+
+.step {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.marker {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+}
+
+.marker span {
+  width: 16px;
+  height: 12px;
+  border-radius: 4px;
+  background: var(--teal);
+  box-shadow: 6px 5px 0 -1px var(--blue);
+}
+
+.count {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--fg-3);
+}
+
+.title {
+  font-size: var(--step-2);
+  letter-spacing: -0.025em;
+}
+
+.text {
+  color: var(--fg-2);
+  font-size: 1rem;
+  max-width: 22em;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rail {
+      animation: draw linear both;
+      animation-timeline: --process;
+      animation-range: entry 30% cover 55%;
+    }
+
+    .marker {
+      animation: pop linear both;
+      animation-timeline: --process;
+      animation-range: entry calc(30% + var(--i) * 12%) cover calc(30% + var(--i) * 8%);
+    }
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0.3;
+    scale: 0.8;
+  }
+}
+
+@media (max-width: 860px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 48px;
+  }
+
+  .rail {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,30 @@
+.trail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.9375rem;
+  color: var(--fg-3);
+}
+
+.crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.crumb a {
+  transition: color 0.2s;
+}
+
+.crumb a:hover {
+  color: var(--fg);
+}
+
+.crumb [aria-current] {
+  color: var(--fg);
+}
+
+.separator {
+  width: 14px;
+  height: 14px;
+}
