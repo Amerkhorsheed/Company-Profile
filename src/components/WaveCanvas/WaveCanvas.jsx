@@ -6,75 +6,88 @@ import styles from "./WaveCanvas.module.css";
 
 const whenIdle = (callback) =>
   "requestIdleCallback" in window
-    ? window.requestIdleCallback(callback, { timeout: 1500 })
-    : window.setTimeout(callback, 400);
+    ? window.requestIdleCallback(callback, { timeout: 1200 })
+    : window.setTimeout(callback, 300);
 
 const cancelIdle = (handle) =>
   "cancelIdleCallback" in window ? window.cancelIdleCallback(handle) : window.clearTimeout(handle);
 
 /**
- * Mounts the WebGL particle ribbon after the page is idle, runs it only while visible,
- * and leaves the static artwork in place when motion is reduced or WebGL is missing.
+ * Mounts the live WebGL hero scene once the page is idle, runs it only while visible,
+ * and leaves the static artwork in place when motion is reduced or WebGL is unavailable.
  */
-export default function WaveCanvas({ className = "", onReady }) {
+export default function WaveCanvas({ className = "" }) {
   const canvas = useRef(null);
   const reduced = useReducedMotion();
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    if (reduced || !canvas.current) return undefined;
+    const element = canvas.current;
+    if (reduced || !element) return undefined;
     let renderer = null;
-    let observer = null;
-    let resizeObserver = null;
     let visible = true;
     let cancelled = false;
+    const cleanups = [];
+    const listen = (target, type, handler, options) => {
+      target.addEventListener(type, handler, options);
+      cleanups.push(() => target.removeEventListener(type, handler, options));
+    };
 
     const sync = () => (visible && !document.hidden ? renderer?.start() : renderer?.stop());
     const onPointer = (event) => {
-      const rect = canvas.current.getBoundingClientRect();
+      const rect = element.getBoundingClientRect();
       renderer?.setPointer({
-        x: ((event.clientX - rect.left) / rect.width) * 2 - 1,
-        y: -(((event.clientY - rect.top) / rect.height) * 2 - 1),
+        x: (event.clientX - rect.left) / rect.width,
+        y: (event.clientY - rect.top) / rect.height,
       });
     };
-    const onLeave = () => renderer?.setPointer(null);
+    const onScroll = () => {
+      const rect = element.getBoundingClientRect();
+      renderer?.setScroll(Math.min(1, Math.max(0, -rect.top / rect.height)));
+    };
+    const onContextLost = (event) => {
+      event.preventDefault();
+      renderer?.stop();
+      setReady(false);
+    };
 
     const idle = whenIdle(async () => {
       const { default: createWaveRenderer } = await import("../../lib/wave/createWaveRenderer.js");
-      if (cancelled || !canvas.current) return;
+      if (cancelled) return;
       try {
-        renderer = createWaveRenderer(canvas.current);
+        renderer = createWaveRenderer(element);
       } catch {
         renderer = null;
       }
       if (!renderer) return;
       renderer.resize();
-      resizeObserver = new ResizeObserver(() => renderer.resize());
-      resizeObserver.observe(canvas.current);
-      observer = new IntersectionObserver(([entry]) => {
+      onScroll();
+
+      const resizeObserver = new ResizeObserver(() => renderer.resize());
+      resizeObserver.observe(element);
+      const visibility = new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
         sync();
       });
-      observer.observe(canvas.current);
-      document.addEventListener("visibilitychange", sync);
-      window.addEventListener("pointermove", onPointer, { passive: true });
-      document.documentElement.addEventListener("pointerleave", onLeave);
+      visibility.observe(element);
+      cleanups.push(() => resizeObserver.disconnect(), () => visibility.disconnect());
+
+      listen(document, "visibilitychange", sync);
+      listen(window, "pointermove", onPointer, { passive: true });
+      listen(window, "scroll", onScroll, { passive: true });
+      listen(document.documentElement, "pointerleave", () => renderer?.setPointer(null));
+      listen(element, "webglcontextlost", onContextLost);
       sync();
       setReady(true);
-      onReady?.();
     });
 
     return () => {
       cancelled = true;
       cancelIdle(idle);
-      observer?.disconnect();
-      resizeObserver?.disconnect();
-      document.removeEventListener("visibilitychange", sync);
-      window.removeEventListener("pointermove", onPointer);
-      document.documentElement.removeEventListener("pointerleave", onLeave);
+      cleanups.forEach((cleanup) => cleanup());
       renderer?.destroy();
     };
-  }, [reduced, onReady]);
+  }, [reduced]);
 
   return <canvas ref={canvas} className={`${styles.canvas} ${className}`} data-ready={ready} aria-hidden="true" />;
 }

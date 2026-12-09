@@ -9,22 +9,22 @@
 .image,
 .canvas {
   position: absolute;
-  right: -6%;
-  top: 4%;
-  width: min(1700px, 112%);
+  right: -22%;
+  top: -5%;
+  width: min(1800px, 120%);
   max-width: none;
   height: auto;
   aspect-ratio: 1600 / 534;
 }
 
 .image {
-  transition: opacity 1.8s var(--ease-out);
+  transition: opacity 1.4s var(--ease-out) 0.15s;
   animation: drift 18s var(--ease-in-out) infinite alternate;
 }
 
-/* Once the live ribbon is running, the static art steps back to become atmosphere. */
+/* Once the live scene is running it replaces the static art, which dissolves as the particles assemble. */
 .visual:has(canvas[data-ready="true"]) .image {
-  opacity: 0.5;
+  opacity: 0;
 }
 
 @keyframes drift {

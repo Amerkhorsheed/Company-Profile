@@ -1,114 +1,84 @@
-import { fragmentShader, vertexShader } from "./shaders.js";
+import buildField from "./geometry/field.js";
+import buildHaze from "./geometry/haze.js";
+import buildOrbits from "./geometry/orbits.js";
+import buildRibbon from "./geometry/ribbon.js";
+import { createLayer } from "./gl.js";
+import { fieldVertex } from "./glsl/field.js";
+import { hazeFragment, hazeVertex } from "./glsl/haze.js";
+import { orbitsVertex } from "./glsl/orbits.js";
+import { ribbonVertex } from "./glsl/ribbon.js";
+import { spriteFragment } from "./glsl/sprite.js";
+import createMotion from "./motion.js";
 
-const COLUMNS = 220;
-const STRANDS = 22;
-const RIBBONS = 2;
+const ART_HEIGHT = 534; // the scene is designed on a 1600 x 534 artboard
 const MAX_DPR = 1.75;
-
-const hexToRgb = (hex) => {
-  const n = Number.parseInt(hex.replace("#", ""), 16);
-  return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
-};
-
-function compile(gl, type, source) {
-  const shader = gl.createShader(type);
-  gl.shaderSource(shader, source);
-  gl.compileShader(shader);
-  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    throw new Error(gl.getShaderInfoLog(shader) ?? "Shader compile failed");
-  }
-  return shader;
-}
-
-function buildPoints() {
-  const count = COLUMNS * STRANDS * RIBBONS;
-  const grid = new Float32Array(count * 2);
-  const ribbon = new Float32Array(count);
-  const seed = new Float32Array(count);
-  let i = 0;
-  for (let r = 0; r < RIBBONS; r += 1) {
-    for (let s = 0; s < STRANDS; s += 1) {
-      for (let c = 0; c < COLUMNS; c += 1) {
-        grid[i * 2] = c / (COLUMNS - 1);
-        grid[i * 2 + 1] = (s / (STRANDS - 1)) * 2 - 1;
-        ribbon[i] = r;
-        seed[i] = Math.random();
-        i += 1;
-      }
-    }
-  }
-  return { count, grid, ribbon, seed };
-}
-
-function bindAttribute(gl, program, name, data, size) {
-  const buffer = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-  gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
-  const location = gl.getAttribLocation(program, name);
-  gl.enableVertexAttribArray(location);
-  gl.vertexAttribPointer(location, size, gl.FLOAT, false, 0, 0);
-}
+const MIN_DPR = 1;
+const SLOW_FRAME_MS = 24;
 
 /**
- * Draws the animated particle ribbon into `canvas`. Framework-free: the caller owns the lifecycle.
- * Returns null when WebGL is unavailable.
+ * Draws the live hero scene into `canvas`: haze, data field, ribbon, then orbits, back to front.
+ * Framework-free: the caller owns the lifecycle. Returns null when WebGL is unavailable.
  */
-export default function createWaveRenderer(canvas, { colorA = "#2a6cde", colorB = "#68c5b8" } = {}) {
-  const gl = canvas.getContext("webgl", { alpha: true, antialias: false, premultipliedAlpha: true });
+export default function createWaveRenderer(canvas) {
+  const gl = canvas.getContext("webgl", {
+    alpha: true,
+    antialias: false,
+    premultipliedAlpha: true,
+    powerPreference: "high-performance",
+  });
   if (!gl) return null;
 
-  const program = gl.createProgram();
-  gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, vertexShader));
-  gl.attachShader(program, compile(gl, gl.FRAGMENT_SHADER, fragmentShader));
-  gl.linkProgram(program);
-  gl.useProgram(program);
+  const layers = [
+    createLayer(gl, { vertex: hazeVertex, fragment: hazeFragment, geometry: buildHaze(), mode: gl.TRIANGLES }),
+    createLayer(gl, { vertex: fieldVertex, fragment: spriteFragment, geometry: buildField(), mode: gl.POINTS }),
+    createLayer(gl, { vertex: ribbonVertex, fragment: spriteFragment, geometry: buildRibbon(), mode: gl.POINTS }),
+    createLayer(gl, { vertex: orbitsVertex, fragment: spriteFragment, geometry: buildOrbits(), mode: gl.POINTS }),
+  ];
 
-  const points = buildPoints();
-  bindAttribute(gl, program, "a_grid", points.grid, 2);
-  bindAttribute(gl, program, "a_ribbon", points.ribbon, 1);
-  bindAttribute(gl, program, "a_seed", points.seed, 1);
-
-  const uniform = (name) => gl.getUniformLocation(program, name);
-  const u = {
-    time: uniform("u_time"),
-    aspect: uniform("u_aspect"),
-    dpr: uniform("u_dpr"),
-    pointer: uniform("u_pointer"),
-  };
-  gl.uniform3fv(uniform("u_colorA"), hexToRgb(colorA));
-  gl.uniform3fv(uniform("u_colorB"), hexToRgb(colorB));
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   gl.clearColor(0, 0, 0, 0);
 
-  const pointer = { x: 2, y: 2, targetX: 2, targetY: 2 };
+  const motion = createMotion();
+  let dprLimit = MAX_DPR;
+  let size = { resolution: [1, 1], scale: 1 };
   let frame = 0;
-  let elapsed = 0;
   let last = 0;
+  let slowFrames = 0;
 
   function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
-    const width = Math.round(canvas.clientWidth * dpr);
-    const height = Math.round(canvas.clientHeight * dpr);
+    const dpr = Math.min(window.devicePixelRatio || 1, dprLimit);
+    const width = Math.max(1, Math.round(canvas.clientWidth * dpr));
+    const height = Math.max(1, Math.round(canvas.clientHeight * dpr));
     if (canvas.width !== width || canvas.height !== height) {
       canvas.width = width;
       canvas.height = height;
     }
     gl.viewport(0, 0, width, height);
-    gl.uniform1f(u.aspect, width / Math.max(1, height));
-    gl.uniform1f(u.dpr, dpr);
+    size = { resolution: [width, height], scale: Math.max(height / ART_HEIGHT, dpr * 0.8) };
+  }
+
+  // If frames stay slow, render at a lower pixel density rather than drop frames.
+  function adapt(frameMs) {
+    slowFrames = frameMs > SLOW_FRAME_MS ? slowFrames + 1 : Math.max(0, slowFrames - 1);
+    if (slowFrames > 45 && dprLimit > MIN_DPR) {
+      dprLimit = Math.max(MIN_DPR, dprLimit - 0.25);
+      slowFrames = 0;
+      resize();
+    }
   }
 
   function draw(now) {
-    const delta = last ? Math.min(now - last, 50) : 16;
+    const frameMs = last ? now - last : 16;
     last = now;
-    elapsed += delta / 1000;
-    pointer.x += (pointer.targetX - pointer.x) * 0.06;
-    pointer.y += (pointer.targetY - pointer.y) * 0.06;
-    gl.uniform1f(u.time, elapsed);
-    gl.uniform2f(u.pointer, pointer.x, pointer.y);
+    adapt(frameMs);
+    const values = {
+      ...motion.step(Math.min(frameMs, 50) / 1000),
+      u_resolution: size.resolution,
+      u_scale: size.scale,
+    };
     gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.drawArrays(gl.POINTS, 0, points.count);
+    for (const layer of layers) layer.draw(values);
     frame = requestAnimationFrame(draw);
   }
 
@@ -123,13 +93,11 @@ export default function createWaveRenderer(canvas, { colorA = "#2a6cde", colorB 
       cancelAnimationFrame(frame);
       frame = 0;
     },
-    /** Pointer position in clip space (-1..1); pass null to release. */
-    setPointer(position) {
-      pointer.targetX = position ? position.x : 2;
-      pointer.targetY = position ? position.y / 1.6 : 2;
-    },
+    setPointer: motion.setPointer,
+    setScroll: motion.setScroll,
     destroy() {
       cancelAnimationFrame(frame);
+      frame = 0;
       gl.getExtension("WEBGL_lose_context")?.loseContext();
     },
   };
