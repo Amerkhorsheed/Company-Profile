@@ -1,0 +1,173 @@
+/* Shared drawing style for the city emblems: tone-tinted line art that draws itself in, then idles. */
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  color: color-mix(in srgb, var(--tone) 78%, var(--ink));
+}
+
+.line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.faint {
+  stroke-opacity: 0.4;
+}
+
+.tint {
+  fill: color-mix(in srgb, var(--tone) 16%, transparent);
+  transition: fill-opacity 1s var(--ease-out) 1.2s;
+}
+
+.solid {
+  fill: var(--tone);
+  stroke: none;
+}
+
+/* Draw-on: strokes use pathLength="1", so a dash of 1 is the whole line. */
+.draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.8s var(--ease-in-out) calc(var(--card, 0) * 0.25s + var(--d, 0) * 0.12s);
+}
+
+:global([data-armed="true"]:not([data-active="true"])) .draw {
+  stroke-dashoffset: 1;
+}
+
+:global([data-armed="true"]:not([data-active="true"])) .tint {
+  fill-opacity: 0;
+}
+
+:global([data-armed="true"]:not([data-active="true"])) .solid {
+  opacity: 0;
+}
+
+.solid {
+  transition: opacity 0.8s var(--ease-out) 1.4s;
+}
+
+/* Ambient loops, running only while the cards are on screen. */
+.anim {
+  transform-box: fill-box;
+  animation-play-state: var(--play, paused);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spin {
+    transform-origin: center;
+    animation: spin 24s linear infinite;
+  }
+
+  .blink {
+    transform-origin: center;
+    animation: blink 1.8s ease-in-out infinite;
+  }
+
+  .flow {
+    animation: flow 6s linear infinite;
+  }
+
+  .flowSlow {
+    animation: flow 9s linear infinite reverse;
+  }
+
+  .sway {
+    transform-origin: 50% 100%;
+    animation: sway 5s var(--ease-in-out) infinite alternate;
+  }
+
+  .swayLate {
+    transform-origin: 50% 100%;
+    animation: sway 5.6s var(--ease-in-out) -2s infinite alternate;
+  }
+
+  .flicker {
+    transform-origin: 50% 100%;
+    animation: flicker 0.9s ease-in-out infinite alternate;
+  }
+
+  .fly {
+    animation: fly 14s linear infinite;
+  }
+
+  .glow {
+    transform-origin: center;
+    animation: glow 4s ease-in-out infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+  50% {
+    opacity: 0.25;
+    scale: 0.6;
+  }
+}
+
+/* Wave paths are drawn one period (40 units) longer than needed, so shifting by a period loops seamlessly. */
+@keyframes flow {
+  to {
+    translate: -40px 0;
+  }
+}
+
+@keyframes sway {
+  from {
+    rotate: -2.5deg;
+  }
+  to {
+    rotate: 2.5deg;
+  }
+}
+
+@keyframes flicker {
+  from {
+    scale: 0.85 0.9;
+    opacity: 0.75;
+  }
+  to {
+    scale: 1.05 1.1;
+    opacity: 1;
+  }
+}
+
+@keyframes fly {
+  from {
+    translate: -60px 6px;
+  }
+  50% {
+    translate: 150px -4px;
+  }
+  to {
+    translate: 320px 6px;
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    scale: 1;
+    opacity: 0.35;
+  }
+  50% {
+    scale: 1.25;
+    opacity: 0.12;
+  }
+}

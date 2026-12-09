@@ -1,65 +1,182 @@
-.wrap {
+/* Each step's colour slides from teal (first) to blue (last). */
+.step {
+  --share: calc(var(--i) / var(--n) * 100%);
+  --step-color: color-mix(in srgb, var(--blue) var(--share), var(--teal));
+  --next-color: color-mix(in srgb, var(--blue) min(100%, calc((var(--i) + 1) / var(--n) * 100%)), var(--teal));
+  --relay: 1.2s; /* time the signal spends on one connector */
+  --cycle: calc(var(--relay) * (var(--n) + 1.5));
+
   position: relative;
-  view-timeline-name: --process;
-}
-
-.rail {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 21px;
-  height: 2px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, var(--teal), var(--blue));
-  transform-origin: 0 50%;
-}
-
-.rail::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--border);
-  z-index: -1;
+  display: grid;
+  align-content: start;
+  gap: 24px;
 }
 
 .steps {
-  position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 32px;
-  list-style: none;
-  padding: 0;
+  gap: 20px;
 }
 
-.step {
-  display: grid;
-  align-content: start;
-  gap: 8px;
+/* ---------- Track: node + connector ---------- */
+
+.track {
+  display: flex;
+  align-items: center;
+  height: 60px;
 }
 
-.marker {
+.node {
+  position: relative;
+  flex: none;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  margin-bottom: 18px;
-  border-radius: 14px;
-  background: var(--surface);
-  border: 1.5px solid var(--border-strong);
+  width: 60px;
+  height: 60px;
+  border-radius: 20px;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--step-color) 22%, var(--surface)),
+    color-mix(in srgb, var(--step-color) 8%, var(--surface))
+  );
+  border: 1px solid color-mix(in srgb, var(--step-color) 50%, var(--surface));
+  color: color-mix(in srgb, var(--step-color) 70%, var(--ink));
+  box-shadow: 0 14px 28px -16px color-mix(in srgb, var(--step-color) 80%, transparent);
+  transition:
+    opacity 0.6s var(--ease-out),
+    scale 0.8s var(--ease-out),
+    background-color 0.6s;
+  transition-delay: calc(var(--i) * 0.35s);
 }
 
-.marker span {
-  width: 16px;
-  height: 12px;
+.icon {
+  width: 24px;
+  height: 24px;
+}
+
+.ping {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 2px solid var(--step-color);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.connector {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  margin-inline: 14px;
+  border-radius: 2px;
+  background: var(--border);
+  container-type: inline-size;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--step-color), var(--next-color));
+  transform-origin: 0 50%;
+  transition: scale 0.7s var(--ease-in-out) calc(var(--i) * 0.35s + 0.3s);
+}
+
+.signal {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 64px;
+  height: 4px;
   border-radius: 4px;
-  background: var(--teal);
-  box-shadow: 6px 5px 0 -1px var(--blue);
+  background: linear-gradient(90deg, transparent, var(--next-color) 60%, #fff);
+  box-shadow: 0 0 14px 2px color-mix(in srgb, var(--next-color) 55%, transparent);
+  opacity: 0;
 }
 
-.count {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--fg-3);
+/* ---------- Card ---------- */
+
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-content: end;
+  gap: 10px;
+  min-height: 236px;
+  padding: 28px;
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  transition:
+    opacity 0.8s var(--ease-out) calc(var(--i) * 0.12s + 0.15s),
+    translate 0.9s var(--ease-out) calc(var(--i) * 0.12s + 0.15s),
+    transform 0.5s var(--ease-out),
+    border-color 0.3s,
+    box-shadow 0.5s var(--ease-out);
+}
+
+/* Light that follows the pointer. */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    340px circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in srgb, var(--step-color) 20%, transparent),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+/* Accent line that sweeps across the top edge on hover. */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, var(--step-color), var(--next-color));
+  transform-origin: 0 50%;
+  scale: 0.12 1;
+  transition: scale 0.6s var(--ease-out);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--step-color) 40%, var(--border));
+  box-shadow: 0 26px 50px -30px color-mix(in srgb, var(--step-color) 70%, transparent);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card:hover::after {
+  scale: 1 1;
+}
+
+/* Outlined numeral that fills with colour from the bottom on hover. */
+.index {
+  position: absolute;
+  top: 18px;
+  right: 24px;
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 2.6rem + 2.4vw, 5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--step-color) 45%, var(--border));
+  background: linear-gradient(180deg, var(--next-color), var(--step-color)) no-repeat bottom / 100% 0%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: background-size 0.7s var(--ease-out);
+}
+
+.card:hover .index {
+  background-size: 100% 100%;
 }
 
 .title {
@@ -73,48 +190,166 @@
   max-width: 22em;
 }
 
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .rail {
-      animation: draw linear both;
-      animation-timeline: --process;
-      animation-range: entry 30% cover 55%;
-    }
+/* ---------- Entrance: only once JavaScript has armed it, so the steps never hide without it ---------- */
 
-    .marker {
-      animation: pop linear both;
-      animation-timeline: --process;
-      animation-range: entry calc(30% + var(--i) * 12%) cover calc(30% + var(--i) * 8%);
-    }
+.wrap[data-armed="true"]:not([data-active="true"]) .node {
+  opacity: 0;
+  scale: 0.6;
+}
+
+.wrap[data-armed="true"]:not([data-active="true"]) .fill {
+  scale: 0 1;
+}
+
+.wrap[data-armed="true"]:not([data-active="true"]) .card {
+  opacity: 0;
+  translate: 0 28px;
+}
+
+/* ---------- Relay loop: the signal runs connector by connector, pulsing each node it reaches ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .wrap[data-active="true"] .signal {
+    animation: relay var(--cycle) linear infinite;
+    animation-delay: calc(1.8s + var(--i) * var(--relay));
+    animation-play-state: var(--play, paused);
+  }
+
+  .wrap[data-active="true"] .ping {
+    animation: ping var(--cycle) var(--ease-out) infinite;
+    animation-delay: calc(1.8s + var(--i) * var(--relay));
+    animation-play-state: var(--play, paused);
   }
 }
 
-@keyframes draw {
-  from {
-    transform: scaleX(0);
+@keyframes relay {
+  0% {
+    opacity: 0;
+    translate: -64px 0;
+  }
+  3% {
+    opacity: 1;
+  }
+  19% {
+    opacity: 1;
+  }
+  22% {
+    opacity: 0;
+    translate: 100cqw 0;
+  }
+  100% {
+    opacity: 0;
+    translate: 100cqw 0;
   }
 }
 
-@keyframes pop {
-  from {
-    opacity: 0.3;
-    scale: 0.8;
+@keyframes ping {
+  0% {
+    opacity: 0.7;
+    scale: 1;
+  }
+  18% {
+    opacity: 0;
+    scale: 1.55;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.55;
   }
 }
 
-@media (max-width: 860px) {
-  .steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 48px;
-  }
+/* ---------- Narrow screens: a vertical journey ---------- */
 
-  .rail {
-    display: none;
-  }
-}
-
-@media (max-width: 520px) {
+@media (max-width: 900px) {
   .steps {
     grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .step {
+    grid-template-columns: 60px minmax(0, 1fr);
+    gap: 20px;
+    padding-bottom: 20px;
+  }
+
+  .step:last-child {
+    padding-bottom: 0;
+  }
+
+  .track {
+    flex-direction: column;
+    height: auto;
+    margin-bottom: -20px;
+  }
+
+  .step:last-child .track {
+    margin-bottom: 0;
+  }
+
+  .connector {
+    width: 2px;
+    height: auto;
+    min-height: 40px;
+    margin: 12px 0;
+    container-type: size;
+  }
+
+  .fill {
+    background: linear-gradient(180deg, var(--step-color), var(--next-color));
+    transform-origin: 50% 0;
+  }
+
+  .wrap[data-armed="true"]:not([data-active="true"]) .fill {
+    scale: 1 0;
+  }
+
+  .signal {
+    top: 0;
+    left: -1px;
+    width: 4px;
+    height: 56px;
+    background: linear-gradient(180deg, transparent, var(--next-color) 60%, #fff);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wrap[data-active="true"] .signal {
+      animation-name: relay-down;
+    }
+  }
+
+  .card {
+    min-height: 0;
+    padding: 24px;
+  }
+
+  .index {
+    top: 16px;
+    right: 18px;
+    font-size: 2.6rem;
+  }
+
+  .title {
+    padding-right: 72px;
+  }
+}
+
+@keyframes relay-down {
+  0% {
+    opacity: 0;
+    translate: 0 -56px;
+  }
+  3% {
+    opacity: 1;
+  }
+  19% {
+    opacity: 1;
+  }
+  22% {
+    opacity: 0;
+    translate: 0 100cqh;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 100cqh;
   }
 }

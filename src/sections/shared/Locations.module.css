@@ -5,28 +5,71 @@
 }
 
 .card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: grid;
-  gap: 4px;
-  padding: clamp(24px, 3vw, 36px);
   border-radius: var(--r-xl);
   background: var(--surface-2);
   border: 1px solid var(--border);
+  transition:
+    opacity 0.8s var(--ease-out) calc(var(--card) * 0.12s),
+    translate 0.9s var(--ease-out) calc(var(--card) * 0.12s),
+    transform 0.5s var(--ease-out),
+    border-color 0.3s,
+    box-shadow 0.5s var(--ease-out);
 }
 
-.tile {
-  width: 44px;
-  height: 32px;
-  margin-bottom: 40px;
-  border-radius: 10px;
-  background: var(--teal);
+/* Light that follows the pointer across the card. */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in srgb, var(--tone) 16%, transparent),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.4s;
 }
 
-.card[data-tile="2"] .tile {
-  background: var(--blue);
+.card:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--tone) 40%, var(--border));
+  box-shadow: 0 28px 56px -32px color-mix(in srgb, var(--tone) 70%, transparent);
 }
 
-.card[data-tile="3"] .tile {
-  background: var(--slate);
+.card:hover::before {
+  opacity: 1;
+}
+
+/* The landmark sits on a softly tinted stage, with a fine grid like a blueprint. */
+.emblem {
+  position: relative;
+  padding: 28px 24px 0;
+  background:
+    linear-gradient(180deg, transparent 55%, var(--surface-2)),
+    linear-gradient(color-mix(in srgb, var(--tone) 9%, transparent) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, color-mix(in srgb, var(--tone) 9%, transparent) 1px, transparent 1px) 0 0 / 22px 22px,
+    color-mix(in srgb, var(--tone) 7%, var(--surface-2));
+  transition: padding 0.5s var(--ease-out);
+}
+
+.emblem svg {
+  transition: scale 0.7s var(--ease-out);
+  transform-origin: 50% 100%;
+}
+
+.card:hover .emblem svg {
+  scale: 1.04;
+}
+
+.body {
+  display: grid;
+  gap: 4px;
+  padding: 20px clamp(24px, 3vw, 32px) clamp(24px, 3vw, 32px);
 }
 
 .city {
@@ -39,12 +82,64 @@
 }
 
 .note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   color: var(--fg-3);
   font-size: 0.9375rem;
 }
 
-@media (max-width: 760px) {
+/* A location pin that pulses gently. */
+.pin {
+  position: relative;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tone);
+}
+
+.pin::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--tone);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wrap[data-active="true"] .pin::after {
+    animation: pin 2.4s var(--ease-out) infinite;
+    animation-delay: calc(2s + var(--card) * 0.4s);
+    animation-play-state: var(--play, paused);
+  }
+}
+
+@keyframes pin {
+  0% {
+    opacity: 0.6;
+    scale: 1;
+  }
+  70%,
+  100% {
+    opacity: 0;
+    scale: 3;
+  }
+}
+
+/* Entrance, once JavaScript has armed it. */
+.wrap[data-armed="true"]:not([data-active="true"]) .card {
+  opacity: 0;
+  translate: 0 28px;
+}
+
+@media (max-width: 860px) {
   .grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .emblem {
+    padding-inline: 18%;
   }
 }

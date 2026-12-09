@@ -14,9 +14,9 @@ export const site = {
   },
   offices: ["Damascus", "Dubai", "Baghdad"],
   locations: [
-    { city: "Damascus", country: "Syria", note: "Headquarters · Sangaqdar" },
-    { city: "Dubai", country: "United Arab Emirates", note: "Regional experience" },
-    { city: "Baghdad", country: "Iraq", note: "Regional experience" },
+    { city: "Damascus", country: "Syria", note: "Headquarters · Sangaqdar", tone: "teal" },
+    { city: "Dubai", country: "United Arab Emirates", note: "Regional experience", tone: "blue" },
+    { city: "Baghdad", country: "Iraq", note: "Regional experience", tone: "slate" },
   ],
 };
 

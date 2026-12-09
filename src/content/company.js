@@ -16,10 +16,10 @@ export const benefits = [
 ];
 
 export const process = [
-  { title: "Discover", description: "Understanding your business needs and challenges." },
-  { title: "Strategize", description: "Shaping a clear roadmap and the right solution." },
-  { title: "Deliver", description: "Putting plans into action with one coordinated team." },
-  { title: "Support & Evolve", description: "Supporting performance as your business grows." },
+  { title: "Discover", description: "Understanding your business needs and challenges.", icon: "search" },
+  { title: "Strategize", description: "Shaping a clear roadmap and the right solution.", icon: "route" },
+  { title: "Deliver", description: "Putting plans into action with one coordinated team.", icon: "rocket" },
+  { title: "Support & Evolve", description: "Supporting performance as your business grows.", icon: "growth" },
 ];
 
 export const industries = {
